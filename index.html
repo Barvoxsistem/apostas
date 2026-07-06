@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de Finanças</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Controle financeiro pessoal</p>
+          <h1>Gerencie gastos, lucros e faturamento</h1>
+          <p class="hero-text">
+            Adicione cada movimento, veja o saldo do mês e acompanhe quando o
+            faturamento está positivo ou negativo.
+          </p>
+          <p id="syncStatus" class="sync-status">Sincronizando com o Firebase...</p>
+        </div>
+      </header>
+
+      <section class="panel form-panel">
+        <h2>Adicionar nova movimentação</h2>
+        <form id="entryForm" class="entry-form">
+          <div class="field-group">
+            <label for="entryType">Tipo</label>
+            <select id="entryType" required>
+              <option value="expense">Gasto</option>
+              <option value="profit">Lucro</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="entryAmount">Valor</label>
+            <input id="entryAmount" type="number" step="0.01" min="0.01" required />
+          </div>
+
+          <div class="field-group">
+            <label for="entryDate">Data</label>
+            <input id="entryDate" type="date" required />
+          </div>
+
+          <div class="field-group full-width">
+            <label for="entryReason">Motivo</label>
+            <input id="entryReason" type="text" placeholder="Ex.: salário, conta de luz, venda" required />
+          </div>
+
+          <button type="submit">Salvar movimentação</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <h2>Resumo do mês</h2>
+          <label class="filter-box" for="monthFilter">
+            <span>Filtrar por mês</span>
+            <select id="monthFilter"></select>
+          </label>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card expense-card">
+            <h3>Gastos</h3>
+            <p id="totalExpenses" class="amount">R$ 0,00</p>
+          </article>
+
+          <article class="summary-card profit-card">
+            <h3>Lucros</h3>
+            <p id="totalProfits" class="amount">R$ 0,00</p>
+          </article>
+
+          <article id="revenueCard" class="summary-card revenue-card">
+            <h3>Faturamento</h3>
+            <p id="revenueValue" class="amount">R$ 0,00</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <h2>Movimentações</h2>
+          <p id="monthLabel" class="month-label">Mês selecionado</p>
+        </div>
+        <ul id="entriesList" class="entries-list"></ul>
+      </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
